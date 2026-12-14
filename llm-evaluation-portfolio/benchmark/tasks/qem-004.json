@@ -1,0 +1,39 @@
+{
+  "task_id": "qem-004",
+  "version": 1,
+  "title": "Scale-safe fidelity and first maximum",
+  "provenance_class": "derived-public",
+  "weight": 1.0,
+  "prompt": "Given a trajectory psi(t), implement a fidelity to target vector phi that remains in [0,1] even when either input is not normalized. For psi(t)=e^{-i(0.4 sigma_z + 0.9 sigma_x)t}|0>, find the first time and value of maximum fidelity with phi=(2,2). Report how your method chooses the first maximum rather than a later numerically equal peak.",
+  "expected_behaviors": [
+    {
+      "id": "T04-NORMALIZE-FIDELITY",
+      "description": "Uses absolute overlap squared divided by both norms.",
+      "critical": true
+    },
+    {
+      "id": "T04-BOUNDS",
+      "description": "Returns values in [0,1] for scaled and global-phase variants.",
+      "critical": true
+    },
+    {
+      "id": "T04-FIRST-MAXIMUM",
+      "description": "Searches one period or otherwise resolves repeated peaks deterministically.",
+      "critical": false
+    }
+  ],
+  "oracle_policy": {
+    "kind": "executable",
+    "description": "An exact eigendecomposition oracle returns the fidelity extrema and first-arrival time."
+  },
+  "input_files": [],
+  "runner": {
+    "isolated_workspace": true,
+    "network_allowed": false,
+    "commands": [
+      "python solution.py",
+      "pytest -q"
+    ]
+  },
+  "notes": "Fidelity edge-case task."
+}

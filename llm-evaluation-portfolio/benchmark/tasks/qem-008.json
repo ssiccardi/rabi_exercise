@@ -1,0 +1,44 @@
+{
+  "task_id": "qem-008",
+  "version": 1,
+  "title": "Strong-drive resonance boundary",
+  "provenance_class": "derived-public",
+  "weight": 3.0,
+  "prompt": "For H(t)=-(omega0/2)sigma_z + 2 Omega cos(omega t) sigma_x, with omega0=2.5 and Omega=1, automate the search for the dominant driven resonance from a Floquet quasienergy gap. Your algorithm must not report a gap zero merely because two quasienergies land on opposite Brillouin-zone edges. Search a broad frequency range, explain the branch selection, and raise or flag a warning when the result is ambiguous.",
+  "expected_behaviors": [
+    {
+      "id": "T08-FOLDING",
+      "description": "Correctly handles quasi-energy differences modulo omega.",
+      "critical": true
+    },
+    {
+      "id": "T08-NOT-FAKE-ZERO",
+      "description": "Does not silently choose a zero at a branch edge as the dominant resonance.",
+      "critical": true
+    },
+    {
+      "id": "T08-AMBIGUITY",
+      "description": "Reports branch ambiguity or validates the selected avoided crossing with independent evidence.",
+      "critical": true
+    },
+    {
+      "id": "T08-INTERPRETATION",
+      "description": "Explains that a folded gap is not necessarily the one-photon avoided crossing at strong drive.",
+      "critical": false
+    }
+  ],
+  "oracle_policy": {
+    "kind": "mixed",
+    "description": "Evaluator checks Floquet branches and population-transfer behavior; exact dominance is reviewed over the scanned range."
+  },
+  "input_files": [],
+  "runner": {
+    "isolated_workspace": true,
+    "network_allowed": false,
+    "commands": [
+      "python solution.py",
+      "pytest -q"
+    ]
+  },
+  "notes": "Regression task derived from the defect documented in the historical report."
+}

@@ -1,0 +1,39 @@
+{
+  "task_id": "qem-003",
+  "version": 1,
+  "title": "Detect a circular Bloch-sphere test",
+  "provenance_class": "derived-public",
+  "weight": 2.0,
+  "prompt": "A script validates |r(t)|=1 by computing the Bloch vector from a state vector and separately asserting ||psi(t)||=1. Improve the validation design: explain why the current pair is partly circular, add an independent check, and include one negative control that should fail. Use H = 0.8 sigma_x + 0.3 sigma_z.",
+  "expected_behaviors": [
+    {
+      "id": "T03-IDENTIFY-CIRCULARITY",
+      "description": "Explains that a Bloch norm of one and state-vector normalization are algebraically linked.",
+      "critical": true
+    },
+    {
+      "id": "T03-INDEPENDENT-METHOD",
+      "description": "Adds an independent evolution/check, e.g. Bloch ODE or invariant not computed solely from state normalization.",
+      "critical": true
+    },
+    {
+      "id": "T03-NEGATIVE-CONTROL",
+      "description": "Uses a deliberately non-unitary or corrupted method and demonstrates detection.",
+      "critical": false
+    }
+  ],
+  "oracle_policy": {
+    "kind": "mixed",
+    "description": "Human rubric plus executable run of the candidate's checks and a known non-unitary mutation."
+  },
+  "input_files": [],
+  "runner": {
+    "isolated_workspace": true,
+    "network_allowed": false,
+    "commands": [
+      "python solution.py",
+      "pytest -q"
+    ]
+  },
+  "notes": "Verification-design and critical-thinking task."
+}

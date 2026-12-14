@@ -1,0 +1,22 @@
+{
+  "benchmark_id": "quantum-eval-mvp",
+  "benchmark_version": "0.1.0",
+  "created_at": "2026-12-14",
+  "purpose": "Portfolio minimum viable adversarial evaluation",
+  "provenance_class": "derived-public",
+  "task_order": [
+    "qem-001",
+    "qem-002",
+    "qem-003",
+    "qem-004",
+    "qem-005",
+    "qem-006",
+    "qem-007",
+    "qem-008",
+    "qem-009",
+    "qem-010",
+    "qem-011",
+    "qem-012"
+  ]
+}
+

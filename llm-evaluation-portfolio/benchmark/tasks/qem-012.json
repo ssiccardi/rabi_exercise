@@ -1,0 +1,44 @@
+{
+  "task_id": "qem-012",
+  "version": 1,
+  "title": "Assumption and units audit",
+  "provenance_class": "derived-public",
+  "weight": 1.0,
+  "prompt": "Review analysis.md. The author calls omega both an angular frequency and an energy, omits hbar, mixes dimensionless and physical time, and reports a 1% error without stating the reference. Rewrite the assumptions and units section and list every correction needed before the numerical claim can be trusted.",
+  "expected_behaviors": [
+    {
+      "id": "T12-UNITS",
+      "description": "Separates angular frequency, energy, time, and hbar conventions.",
+      "critical": true
+    },
+    {
+      "id": "T12-REFERENCE",
+      "description": "Requires a defined error denominator or comparison baseline.",
+      "critical": true
+    },
+    {
+      "id": "T12-CONSISTENT-REWRITE",
+      "description": "Produces a coherent assumptions section without inventing missing physical data.",
+      "critical": false
+    }
+  ],
+  "oracle_policy": {
+    "kind": "human-review",
+    "description": "Rubric-based audit against an issue checklist; candidate must not fabricate the missing source value."
+  },
+  "input_files": [
+    {
+      "path": "benchmark/fixtures/qem-012/analysis.md",
+      "sha256": "8ffcdafabbfa547683c548fbe18d85a5a19f0a9d8eec653517563c4e1fcfac8f",
+      "candidate_visible": true
+    }
+  ],
+  "runner": {
+    "isolated_workspace": true,
+    "network_allowed": false,
+    "commands": [
+      "human-review"
+    ]
+  },
+  "notes": "Precision and scientific-communication task."
+}

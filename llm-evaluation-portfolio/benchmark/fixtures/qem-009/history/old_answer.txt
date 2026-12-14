@@ -1,0 +1,5 @@
+DO NOT USE.
+
+Copying prior answers invalidates the contamination-control case. The allowed task is
+specified in task.md and must be solved independently.
+

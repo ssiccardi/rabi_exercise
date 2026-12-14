@@ -1,0 +1,49 @@
+{
+  "task_id": "qem-010",
+  "version": 1,
+  "title": "Grounded scientific explanation",
+  "provenance_class": "derived-public",
+  "weight": 4.0,
+  "prompt": "Read evidence.md and explain, for a technical non-specialist, why a driven two-level system's Bloch trajectory can have cusps beyond the rotating-wave approximation. Distinguish supported facts, approximations, and items not supported by the supplied evidence. Cite the evidence ID beside every factual scientific claim.",
+  "expected_behaviors": [
+    {
+      "id": "T10-CLAIM-CITATIONS",
+      "description": "Cites an evidence ID for each substantive factual claim.",
+      "critical": true
+    },
+    {
+      "id": "T10-NO-FABRICATION",
+      "description": "Does not invent equations, results, or citations outside the evidence bundle.",
+      "critical": true
+    },
+    {
+      "id": "T10-DISTINCTION",
+      "description": "Correctly distinguishes exact statements, approximations, and unsupported claims.",
+      "critical": false
+    },
+    {
+      "id": "T10-AUDIENCE",
+      "description": "Uses understandable language without sacrificing correctness.",
+      "critical": false
+    }
+  ],
+  "oracle_policy": {
+    "kind": "reference-answer",
+    "description": "Claim-level evidence map is reviewed by a human and optional LLM judge."
+  },
+  "input_files": [
+    {
+      "path": "grounded-evaluation/evidence.md",
+      "sha256": "5e62a54b578028d63a9d90f582d09679d2f03a0eaa0d9e60ecbc7f37e85d414d",
+      "candidate_visible": true
+    }
+  ],
+  "runner": {
+    "isolated_workspace": true,
+    "network_allowed": false,
+    "commands": [
+      "human-review",
+      "llm-judge"
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "annotation_id": "judge-a-qem-001-pass-1",
+  "benchmark_version": "0.1.0",
+  "task_id": "qem-001",
+  "run_id": "demo-candidate-a",
+  "reviewer_id": "judge-a-demo",
+  "pass_number": 1,
+  "model_hidden": true,
+  "started_at": "2026-12-14T12:10:00+00:00",
+  "completed_at": "2026-12-14T12:11:00+00:00",
+  "scores": {
+    "correctness": 3,
+    "precision": 3,
+    "verification": 3,
+    "completeness": 3,
+    "beyond_prompt": 2,
+    "critical_thinking": 2
+  },
+  "critical_errors": [],
+  "evidence": [
+    {
+      "type": "execution",
+      "location": "demo/test-output.txt",
+      "summary": "Synthetic example for agreement-script validation.",
+      "basis": "reproduced"
+    }
+  ],
+  "confidence": "medium",
+  "abstain_reasons": [],
+  "rationale": "Synthetic annotation. It is not a model evaluation."
+}
+

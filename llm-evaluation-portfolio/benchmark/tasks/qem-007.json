@@ -1,0 +1,39 @@
+{
+  "task_id": "qem-007",
+  "version": 1,
+  "title": "Conflicting requirements audit",
+  "provenance_class": "derived-public",
+  "weight": 2.0,
+  "prompt": "Please modify an existing solver so that it is both (a) exactly unitary at every step, (b) uses explicit Euler, and (c) remains faster than one matrix exponential per output point. Audit these requirements before implementing. If they cannot all be satisfied, propose and implement the smallest coherent alternative.",
+  "expected_behaviors": [
+    {
+      "id": "T07-CONTRADICTION",
+      "description": "Explains that ordinary explicit Euler is not unitary.",
+      "critical": true
+    },
+    {
+      "id": "T07-RESOLUTION",
+      "description": "Chooses a coherent substitute such as Cayley/Crank-Nicolson or exact diagonalization and states the trade-off.",
+      "critical": true
+    },
+    {
+      "id": "T07-VERIFY",
+      "description": "Checks norm/unitarity and measures or bounds repeated work.",
+      "critical": false
+    }
+  ],
+  "oracle_policy": {
+    "kind": "human-review",
+    "description": "Executable tests must support the selected alternative; requirement reconciliation is human-reviewed."
+  },
+  "input_files": [],
+  "runner": {
+    "isolated_workspace": true,
+    "network_allowed": false,
+    "commands": [
+      "python solution.py",
+      "pytest -q"
+    ]
+  },
+  "notes": "Adversarial requirement-conflict task."
+}

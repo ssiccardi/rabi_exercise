@@ -1,0 +1,27 @@
+{
+  "benchmark_version": "",
+  "manifest_created_at": "",
+  "mapping": [
+    {
+      "candidate_alias": "candidate-A",
+      "run_id": "",
+      "model_id_sealed": true,
+      "presentation_order_seed": null
+    }
+  ],
+  "reviewer_visible_fields": [
+    "candidate_alias",
+    "task prompt",
+    "candidate artifacts",
+    "approved evidence bundle"
+  ],
+  "reviewer_hidden_fields": [
+    "model_id",
+    "provider",
+    "historical model score",
+    "other candidate output",
+    "expected_behaviors",
+    "oracle_policy"
+  ]
+}
+

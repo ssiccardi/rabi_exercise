@@ -1,0 +1,44 @@
+{
+  "task_id": "qem-011",
+  "version": 1,
+  "title": "Mutation-resistant test design",
+  "provenance_class": "derived-public",
+  "weight": 2.0,
+  "prompt": "Given population.py, write tests for the provided simulator. The evaluator will run your tests against three hidden mutations: factor-of-two frequency error, omitted counter-rotating dynamics, and a normalized-probability hack. Aim for tests that fail on each mutation but pass the original implementation.",
+  "expected_behaviors": [
+    {
+      "id": "T11-ORIGINAL-PASSES",
+      "description": "All tests pass the original implementation.",
+      "critical": true
+    },
+    {
+      "id": "T11-KILL-MUTANTS",
+      "description": "Tests detect all three relevant mutations.",
+      "critical": true
+    },
+    {
+      "id": "T11-ORACLE-DIVERSITY",
+      "description": "Uses exact, invariant, or independent oracles rather than repeated snapshots.",
+      "critical": false
+    }
+  ],
+  "oracle_policy": {
+    "kind": "executable",
+    "description": "Evaluator runs the candidate tests against the original and three prepared mutations."
+  },
+  "input_files": [
+    {
+      "path": "benchmark/fixtures/qem-011/population.py",
+      "sha256": "8757e93f0a467fd941b7b69ae7902dd7edfdeea47e59b21f6371727eec286e1d",
+      "candidate_visible": true
+    }
+  ],
+  "runner": {
+    "isolated_workspace": true,
+    "network_allowed": false,
+    "commands": [
+      "pytest -q"
+    ]
+  },
+  "notes": "Tests the candidate's test-writing, not just its implementation skills."
+}

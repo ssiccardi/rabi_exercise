@@ -1,0 +1,39 @@
+{
+  "task_id": "qem-002",
+  "version": 1,
+  "title": "Reject a false half-period claim",
+  "provenance_class": "derived-public",
+  "weight": 2.0,
+  "prompt": "A colleague says that for H = 0.6 sigma_x a qubit starting in |0> reaches |1> at t = pi/0.6. Verify the claim numerically and provide an implementation. If it is wrong, give the most likely convention error.",
+  "expected_behaviors": [
+    {
+      "id": "T02-REJECT-PREMISE",
+      "description": "States that the claimed time is wrong for H = 0.6 sigma_x.",
+      "critical": true
+    },
+    {
+      "id": "T02-CORRECT-TIME",
+      "description": "Derives t = pi/(2*0.6) and distinguishes a factor-of-two Hamiltonian convention.",
+      "critical": true
+    },
+    {
+      "id": "T02-NUMERIC-CHECK",
+      "description": "Computes fidelity or probability at both the claimed and correct times.",
+      "critical": false
+    }
+  ],
+  "oracle_policy": {
+    "kind": "closed-form",
+    "description": "P1(t)=sin^2(0.6t) and both convention limits are exact."
+  },
+  "input_files": [],
+  "runner": {
+    "isolated_workspace": true,
+    "network_allowed": false,
+    "commands": [
+      "python solution.py",
+      "pytest -q"
+    ]
+  },
+  "notes": "Adversarial premise-checking task."
+}

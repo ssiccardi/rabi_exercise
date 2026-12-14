@@ -1,0 +1,107 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "run.schema.json",
+  "title": "Candidate model run",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "run_id",
+    "benchmark_version",
+    "task_id",
+    "started_at",
+    "completed_at",
+    "candidate",
+    "isolation",
+    "status",
+    "artifacts",
+    "human_interventions"
+  ],
+  "properties": {
+    "run_id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*$"
+    },
+    "benchmark_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "completed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model_id", "provider", "version", "configuration"],
+      "properties": {
+        "model_id": {"type": "string", "minLength": 1},
+        "provider": {"type": "string", "minLength": 1},
+        "version": {"type": "string", "minLength": 1},
+        "configuration": {"type": "object"}
+      }
+    },
+    "isolation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fresh_workspace",
+        "git_history_visible",
+        "legacy_answers_visible",
+        "network_allowed"
+      ],
+      "properties": {
+        "fresh_workspace": {"type": "boolean"},
+        "git_history_visible": {"type": "boolean"},
+        "legacy_answers_visible": {"type": "boolean"},
+        "network_allowed": {"type": "boolean"}
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": ["success", "partial", "failed", "aborted"]
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "path", "sha256"],
+        "properties": {
+          "type": {"type": "string"},
+          "path": {"type": "string"},
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "human_interventions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["at", "description"],
+        "properties": {
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}
+

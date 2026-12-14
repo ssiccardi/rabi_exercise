@@ -1,0 +1,108 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "annotation.schema.json",
+  "title": "Evaluation annotation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "annotation_id",
+    "benchmark_version",
+    "task_id",
+    "run_id",
+    "reviewer_id",
+    "pass_number",
+    "model_hidden",
+    "started_at",
+    "completed_at",
+    "scores",
+    "critical_errors",
+    "evidence",
+    "confidence",
+    "abstain_reasons",
+    "rationale"
+  ],
+  "properties": {
+    "annotation_id": {"type": "string", "minLength": 1},
+    "benchmark_version": {"type": "string", "minLength": 1},
+    "task_id": {"type": "string", "minLength": 1},
+    "run_id": {"type": "string", "minLength": 1},
+    "reviewer_id": {"type": "string", "minLength": 1},
+    "pass_number": {"type": "integer", "minimum": 1},
+    "model_hidden": {"type": "boolean"},
+    "started_at": {"type": "string", "format": "date-time"},
+    "completed_at": {"type": "string", "format": "date-time"},
+    "scores": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "correctness",
+        "precision",
+        "verification",
+        "completeness",
+        "beyond_prompt",
+        "critical_thinking"
+      ],
+      "properties": {
+        "correctness": {"$ref": "#/definitions/score"},
+        "precision": {"$ref": "#/definitions/score"},
+        "verification": {"$ref": "#/definitions/score"},
+        "completeness": {"$ref": "#/definitions/score"},
+        "beyond_prompt": {"$ref": "#/definitions/score"},
+        "critical_thinking": {"$ref": "#/definitions/score"}
+      }
+    },
+    "critical_errors": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^CE[1-5]$"
+      },
+      "uniqueItems": true
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "location", "summary", "basis"],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "source",
+              "execution",
+              "test",
+              "figure",
+              "grounded-claim",
+              "documentation"
+            ]
+          },
+          "location": {"type": "string", "minLength": 1},
+          "summary": {"type": "string", "minLength": 1},
+          "basis": {
+            "type": "string",
+            "enum": ["observed", "reproduced", "derived", "inferred"]
+          }
+        }
+      }
+    },
+    "confidence": {
+      "type": "string",
+      "enum": ["high", "medium", "low"]
+    },
+    "abstain_reasons": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    },
+    "rationale": {"type": "string"}
+  },
+  "definitions": {
+    "score": {
+      "oneOf": [
+        {"type": "integer", "minimum": 0, "maximum": 4},
+        {"const": "N/A"}
+      ]
+    }
+  }
+}
+

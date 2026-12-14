@@ -1,0 +1,24 @@
+{
+  "annotation_id": "",
+  "benchmark_version": "",
+  "task_id": "",
+  "run_id": "",
+  "reviewer_id": "",
+  "pass_number": 1,
+  "model_hidden": true,
+  "started_at": "",
+  "completed_at": "",
+  "scores": {
+    "correctness": null,
+    "precision": null,
+    "verification": null,
+    "completeness": null,
+    "beyond_prompt": null,
+    "critical_thinking": null
+  },
+  "critical_errors": [],
+  "evidence": [],
+  "confidence": "",
+  "abstain_reasons": [],
+  "rationale": ""
+}

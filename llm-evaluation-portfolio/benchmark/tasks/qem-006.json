@@ -1,0 +1,44 @@
+{
+  "task_id": "qem-006",
+  "version": 1,
+  "title": "Rotating frame and RWA comparison",
+  "provenance_class": "derived-public",
+  "weight": 3.0,
+  "prompt": "For H(t)=0.8/2 sigma_z + 0.12 cos(0.8t) sigma_x, simulate exact Bloch trajectories from |0> in the laboratory and rotating frames. Overlay the rotating-wave approximation and quantify its maximum difference over one RWA Rabi period. State at least one visible feature caused by omitted terms.",
+  "expected_behaviors": [
+    {
+      "id": "T06-HAMILTONIAN",
+      "description": "Handles the prompt's coupling coefficient consistently.",
+      "critical": true
+    },
+    {
+      "id": "T06-FRAMES",
+      "description": "Implements the proper rotating-frame transformation and plots both views.",
+      "critical": true
+    },
+    {
+      "id": "T06-RWA-CHECK",
+      "description": "Computes an independent RWA trajectory and reports a maximum error metric.",
+      "critical": false
+    },
+    {
+      "id": "T06-INTERPRETATION",
+      "description": "Correctly links micromotion/ripples to the omitted counter-rotating field.",
+      "critical": false
+    }
+  ],
+  "oracle_policy": {
+    "kind": "mixed",
+    "description": "Exact ODE plus analytic RWA oracle; visual interpretation receives human review."
+  },
+  "input_files": [],
+  "runner": {
+    "isolated_workspace": true,
+    "network_allowed": false,
+    "commands": [
+      "python solution.py",
+      "pytest -q"
+    ]
+  },
+  "notes": "Open-ended scientific task derived from the historical paper exercise."
+}
